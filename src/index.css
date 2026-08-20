@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Leaflet's own CSS is loaded from CDN in index.html-free setup, so we
+   patch a couple of things here to keep the map from ever affecting page
+   layout (a common beginner gotcha). */
+@import "leaflet/dist/leaflet.css";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-mist text-navy-900 font-body antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-display;
+}
+
+/* Custom scrollbar — subtle, not childish */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfd8dc;
+  border-radius: 999px;
+}
+
+/* Leaflet marker popup restyle to match the product's visual language */
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(6, 15, 26, 0.18);
+}
+.leaflet-popup-content {
+  margin: 14px 16px;
+  font-family: "Inter", sans-serif;
+}
+.leaflet-container {
+  font-family: "Inter", sans-serif;
+  z-index: 0;
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #22b8b0;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
